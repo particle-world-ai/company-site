@@ -37,21 +37,6 @@ html[lang="en"] .report-header h1 {
 }
 html[lang="en"] .report-header h1 span { display: inline; }
 .report-deck { max-width: 68ch; margin: 18px 0 23px; color: var(--muted); font-size: clamp(17px, 2.3vw, 23px); line-height: 1.55; }
-.report-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; color: var(--muted); font-size: 13px; }
-.report-download {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 44px;
-  padding: 9px 14px;
-  border: 1px solid #dcd5fa;
-  border-radius: 4px;
-  color: #4d3eab;
-  background: #f5f2ff;
-  font-size: 14px;
-  line-height: 1.5;
-}
-.report-download:hover { background: #eee9ff; color: #413394; }
 .report-figure { margin: 28px 0; }
 .report-cover { margin: 0; }
 .report-figure-link { display: block; }
@@ -111,7 +96,6 @@ html[lang="en"] .report-header h1 span { display: inline; }
 .report-table-text th:first-child { width: 30%; }
 .report-table-results :is(td, thead th:not(:first-child)) { white-space: nowrap; }
 .report-table-highlight { color: #4937ab; }
-.report-end { padding-block: 26px 20px; }
 @media (max-width: 700px) {
   .updates-intro { margin-top: -10px; margin-bottom: 24px; }
   .update-entry-link { grid-template-columns: 1fr; gap: 18px; padding-block: 21px; }
