@@ -2,10 +2,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 
-const measurementId = process.env.GA4_MEASUREMENT_ID?.trim();
-if (measurementId && !/^G-[A-Z0-9]+$/.test(measurementId)) {
-  throw new Error('GA4_MEASUREMENT_ID must be a GA4 web measurement ID (G-…).');
-}
+const tagManagerContainerId = 'GTM-WHDT7P59';
 const productionHostname = readFileSync(new URL('./CNAME', import.meta.url), 'utf8').trim();
 
 // Relative assets support both a custom domain and GitHub Pages project URLs.
@@ -28,25 +25,23 @@ export default defineConfig({
       },
     },
   },
-  plugins: [measurementId && {
-    name: 'site-analytics',
+  plugins: [{
+    name: 'site-tag-manager',
     apply: 'build',
     transformIndexHtml() {
       return [{
         tag: 'script',
-        injectTo: 'head',
+        injectTo: 'head-prepend',
         children: `
 (() => {
   if (location.hostname !== ${JSON.stringify(productionHostname)}) return;
-  const id = ${JSON.stringify(measurementId)};
+  const id = ${JSON.stringify(tagManagerContainerId)};
   window.dataLayer = window.dataLayer || [];
-  function gtag() { window.dataLayer.push(arguments); }
-  gtag('js', new Date());
-  gtag('config', id);
+  window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
 
   const tag = document.createElement('script');
   tag.async = true;
-  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+  tag.src = 'https://www.googletagmanager.com/gtm.js?id=' + id;
   document.head.append(tag);
 })();
 `,

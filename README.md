@@ -57,13 +57,16 @@ The Newton force-guided RL report is at `/updates/newton-force-guided-rl/`. The 
 
 To add a report, link it from the updates index, add its HTML entry to `vite.config.js`, and regenerate font subsets. Test the production build on both `/` and a project subpath before publishing.
 
-## 网站流量（Google Analytics 4）
+## 网站流量（Google Tag Manager 和 GA4）
 
-1. 在 [Google Analytics](https://analytics.google.com/) 打开目标 GA4 媒体资源，在「管理 → 数据流」选择或创建 `https://particleworld.ai` 的 Web 数据流，复制 `G-…` 衡量 ID。[GA4 安装说明](https://support.google.com/analytics/answer/14183469)
-2. 在 GitHub 仓库的 **Settings → Secrets and variables → Actions → Variables** 添加仓库变量 `GA4_MEASUREMENT_ID`。部署工作流在构建时读取它。合入分支后部署，或手动运行 **Deploy GitHub Pages** 使变量生效。
-3. 访问线上首页、动态页和 Newton 报告页，在 GA4 的 **Realtime** 查看 `page_view` 和页面路径。后续可用 **Pages and screens** 比较各页访问量，用 **Traffic acquisition** 查看流量来源。
+生产站点的首页、动态页和 Newton 报告页会加载 Web 容器 `GTM-WHDT7P59`。生产构建仅在 `CNAME` 指定的域名启动容器，本地预览不会加载它。
 
-未设置 ID 时构建产物不包含 Google 标签。设置后标签仅在 `CNAME` 指定的生产域名加载，本地预览不会计入线上流量。启用前请确认隐私说明及访客同意安排符合网站的实际使用场景。
+1. 在 [Google Analytics](https://analytics.google.com/) 的「管理 → 数据流」选择或创建 `https://particleworld.ai` 的 Web 数据流，复制 `G-…` 衡量 ID。[GA4 设置说明](https://support.google.com/analytics/answer/14183469)
+2. 在 [Google Tag Manager](https://tagmanager.google.com/) 打开 `GTM-WHDT7P59` 的工作区。进入 **Tags → New → Google tag**，在 **Tag ID** 填入 `G-…`，选择 **Initialization – All Pages** 触发器并保存。每个页面只需一个指向该数据流的 Google tag。[通过 Tag Manager 配置 GA4](https://support.google.com/tagmanager/answer/9442095)
+3. 网站部署后，在容器工作区点击 **Preview**，用 Tag Assistant 连接 `https://particleworld.ai/`，访问三页并确认 Google tag 每页触发一次。
+4. 在 GTM 点击 **Submit → Publish and Create Version → Publish**。退出预览后访问线上页面，在 GA4 的 **Realtime** 确认收到 `page_view`。
+
+启用前请确认隐私说明及访客同意安排符合网站的实际使用场景。
 
 ## SEO 基础指引
 
