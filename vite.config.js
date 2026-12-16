@@ -57,7 +57,6 @@ export default defineConfig({
     generateBundle() {
       for (const fileName of [
         'CNAME',
-        'updates/newton-force-guided-rl/model-based-rl-force-guided-in-newton.pdf',
         'assets/fonts/OFL-NotoSerifSC.txt',
         'assets/fonts/OFL-SourceSerif4.txt',
         'assets/fonts/OFL-IBMPlexMono.txt',

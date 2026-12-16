@@ -18,7 +18,7 @@ npm run build
 npm run preview
 ```
 
-`dist/` contains the complete production website, including the publication pages and report PDF, bundled CSS and JavaScript, fonts, logo, font licenses, `CNAME`, and `.nojekyll`. Only referenced visual assets are bundled. Preview serves this production build locally; it does not publish it.
+`dist/` contains the complete production website, including the publication pages, bundled CSS and JavaScript, fonts, logo, font licenses, `CNAME`, and `.nojekyll`. Only referenced visual assets are bundled. Preview serves this production build locally; it does not publish it.
 
 The GitHub Pages workflow installs dependencies with `npm ci`, builds the site, and uploads only `dist/`. Pushes to `main` or `gh-pages` trigger deployment, as does a manual workflow run. Relative asset URLs support the existing custom domain and GitHub Pages project paths. Do not publish the unbuilt source directory.
 
@@ -51,11 +51,11 @@ The homepage defaults to Chinese. Its header switches between Chinese and Englis
 
 ## Updates
 
-`updates/index.html` lists research and company updates. Each report lives in its own folder under `updates/`, with page-specific figures and a downloadable PDF. `updates/updates.css` contains publication styles.
+`updates/index.html` lists research and company updates. Each report lives in its own folder under `updates/`, with page-specific figures. `updates/updates.css` contains publication styles.
 
-The Newton force-guided RL report is at `/updates/newton-force-guided-rl/`. The web page presents the full English report, including all seven figures, both tables, and the public references. The seven figures use the original imagery with English captions; the four bench-recording annotation labels are translated for the web page. Its eight-page PDF preserves the source pages and public references; links to private code and companion files that were not supplied are inactive in the download.
+The Newton force-guided RL report is at `/updates/newton-force-guided-rl/`. The web page presents the full English report, including all seven figures, both tables, and the public references. The seven figures use the original imagery with English captions; the four bench-recording annotation labels are translated for the web page.
 
-To add a report, link it from the updates index, add its HTML entry and any downloadable files to `vite.config.js`, and regenerate font subsets. Test the production build on both `/` and a project subpath before publishing.
+To add a report, link it from the updates index, add its HTML entry to `vite.config.js`, and regenerate font subsets. Test the production build on both `/` and a project subpath before publishing.
 
 ## 网站流量（Google Analytics 4）
 
