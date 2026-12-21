@@ -21,6 +21,7 @@ export default defineConfig({
       input: {
         home: fileURLToPath(new URL('./index.html', import.meta.url)),
         updates: fileURLToPath(new URL('./updates/index.html', import.meta.url)),
+        forceConference: fileURLToPath(new URL('./updates/force-2026/index.html', import.meta.url)),
         newtonForceGuidedRl: fileURLToPath(new URL('./updates/newton-force-guided-rl/index.html', import.meta.url)),
       },
     },
