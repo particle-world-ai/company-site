@@ -5,6 +5,18 @@ import { defineConfig } from 'vite';
 const tagManagerContainerId = 'GTM-WHDT7P59';
 const productionHostname = readFileSync(new URL('./CNAME', import.meta.url), 'utf8').trim();
 
+const origin = `https://${productionHostname}`;
+const pages = [
+  'index.html',
+  'updates/index.html',
+  'updates/force-2026/index.html',
+  'updates/newton-force-guided-rl/index.html',
+];
+
+function canonicalUrl(page) {
+  return new URL(page.replace(/index\.html$/, ''), origin).href;
+}
+
 // Relative assets support both a custom domain and GitHub Pages project URLs.
 export default defineConfig({
   base: './',
@@ -18,12 +30,7 @@ export default defineConfig({
   },
   build: {
     rolldownOptions: {
-      input: {
-        home: fileURLToPath(new URL('./index.html', import.meta.url)),
-        updates: fileURLToPath(new URL('./updates/index.html', import.meta.url)),
-        forceConference: fileURLToPath(new URL('./updates/force-2026/index.html', import.meta.url)),
-        newtonForceGuidedRl: fileURLToPath(new URL('./updates/newton-force-guided-rl/index.html', import.meta.url)),
-      },
+      input: pages.map(page => fileURLToPath(new URL(page, import.meta.url))),
     },
   },
   plugins: [{
@@ -50,7 +57,29 @@ export default defineConfig({
     },
   }, {
     name: 'site-distribution-files',
+    transformIndexHtml(html, context) {
+      return [{
+        tag: 'link',
+        attrs: { rel: 'canonical', href: canonicalUrl(context.path) },
+        injectTo: 'head',
+      }];
+    },
     generateBundle() {
+      const urls = pages.map(page => `  <url><loc>${canonicalUrl(page)}</loc></url>`);
+      this.emitFile({
+        type: 'asset',
+        fileName: 'sitemap.xml',
+        source: `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.join('\n')}
+</urlset>
+`,
+      });
+      this.emitFile({
+        type: 'asset',
+        fileName: 'robots.txt',
+        source: `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`,
+      });
       for (const fileName of [
         'CNAME',
         'assets/fonts/OFL-NotoSerifSC.txt',

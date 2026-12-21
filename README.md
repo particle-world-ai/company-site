@@ -70,8 +70,8 @@ To add a report, link it from the updates index, add its HTML entry to `vite.con
 
 ## SEO 基础指引
 
-1. **接入 Search Console**。为 `particleworld.ai` 添加网域资源，按提示添加 DNS TXT 记录。部署后用 URL 检查工具核对首页、动态页及 Newton 报告能否被抓取和编入索引。[Search Console](https://search.google.com/search-console/about)
-2. **统一规范网址**。为三页分别设置指向正式 HTTPS 地址的 `rel="canonical"`，并用这些地址生成根目录的 `sitemap.xml`。在 Search Console 提交站点地图，确认相关文件进入 `dist/` 并能在线访问。[站点地图指南](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
-3. **维护页面标题和摘要**。每页使用独立、准确的 `<title>` 和 `meta description`，优先将首页摘要更新为当前的智能制造定位。保留从首页到动态页再到报告的可抓取链接，并为报告图表提供描述性替代文本。[Google SEO 入门指南](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+1. **接入 Search Console**。使用网址前缀资源 `https://particleworld.ai/`，保留首页验证标签。部署后用 URL 检查工具核对首页、动态页及 Newton 报告能否被抓取和编入索引。[Search Console](https://search.google.com/search-console/about)
+2. **统一规范网址**。在 `vite.config.js` 的 `pages` 中注册新的公开 HTML 入口。构建时会从 `CNAME` 和入口路径生成规范网址、站点地图与 robots.txt。在 Search Console 提交站点地图，确认相关文件进入 `dist/` 并能在线访问。[站点地图指南](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
+3. **维护页面标题和摘要**。每页使用独立、准确的 `<title>` 和 `meta description`。保留从首页到动态页再到报告的可抓取链接，并为报告图表提供描述性替代文本。[Google SEO 入门指南](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
 4. **按语言规划索引**。若需要让中英文首页分别出现在搜索结果中，为两种语言提供独立、可抓取的 URL，再互相标注 `hreflang`。当前首页通过同一个地址切换语言。[多语言网站指南](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)
 5. **发布后看两套数据**。用 Search Console 查看搜索展示、点击和索引情况，用 GA4 查看访客到站后的页面访问和流量来源。

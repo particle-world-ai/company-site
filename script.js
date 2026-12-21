@@ -6,12 +6,13 @@
   translated.forEach(element => { element.dataset.zh = element.textContent; });
   labels.forEach(element => { element.dataset.labelZh = element.getAttribute('aria-label'); });
   const isUpdates = document.body.dataset.page === 'updates';
+  const defaultTitle = document.title;
   const descriptions = isUpdates ? {
     zh: '见微知界 Particle World 的公司动态与研究进展。',
     en: 'Company news and research updates from Particle World AI.'
   } : {
-    zh: '见微知界以多模态世界模型和 AI Agent 为核心，构建理解真实环境、预测行动后果并自主完成复杂任务的物理智能系统。',
-    en: 'Particle World builds physical intelligence systems powered by multimodal world models and AI agents, enabling machines to understand the world, predict outcomes, and act autonomously.'
+    zh: document.querySelector('meta[name="description"]').content,
+    en: 'Particle World connects digital and physical AI through the Mobius platform, bringing business analysis, decision-making and factory-floor execution together.'
   };
   function setLanguage(language) {
     const lang = language === 'en' ? 'en' : 'zh';
@@ -23,7 +24,7 @@
     if (heroTranslation) heroTranslation.lang = lang === 'en' ? 'zh-CN' : 'en';
     document.title = isUpdates
       ? (lang === 'en' ? 'Updates — Particle World AI' : '动态 — 见微知界 Particle World')
-      : lang === 'en' ? 'Particle World — Extending Physical Intelligence. Indefinitely' : '见微知界 Particle World — 让物理智能，无限延伸';
+      : lang === 'en' ? 'Particle World — Digital and Physical AI for Manufacturing' : defaultTitle;
     document.querySelector('meta[name="description"]').content = descriptions[lang];
     try { localStorage.setItem('particleworld-language', lang); } catch { /* Storage may be unavailable in private contexts. */ }
   }
